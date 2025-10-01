@@ -50,3 +50,5 @@ The task is not made to be completed in the period of 8 hours, and no one expect
 
 - Analyzing, planning ~2 hours
 - Entities, Models, and Dtos added ~1 hour
+- Base product control ~1 hour
+- Base discount control ~1 hour
