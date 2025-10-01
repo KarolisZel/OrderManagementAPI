@@ -17,16 +17,16 @@ public class ProductRepository(AppDbContext context)
         return entity;
     }
 
-    public async Task<Product?> GetProductByNameAsync(string name)
-    {
-        var query = context.Products.AsNoTracking();
-        var entity = await query.Include(p => p.Discount).FirstOrDefaultAsync(p => p.Name == name);
-
-        if (entity is null)
-            throw new KeyNotFoundException("No product found with name");
-
-        return entity;
-    }
+    // public async Task<Product?> GetProductByNameAsync(string name)
+    // {
+    //     var query = context.Products.AsNoTracking();
+    //     var entity = await query.Include(p => p.Discount).FirstOrDefaultAsync(p => p.Name == name);
+    //
+    //     if (entity is null)
+    //         throw new KeyNotFoundException("No product found with name");
+    //
+    //     return entity;
+    // }
 
     public async Task<Product> CreateProductAsync(Product product)
     {
@@ -36,7 +36,7 @@ public class ProductRepository(AppDbContext context)
         return product;
     }
 
-    public async Task<bool> DeleteProductAsync(Guid id)
+    public async Task<bool> DeleteProductByIdAsync(Guid id)
     {
         var entity = await context.Products.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
 
@@ -47,10 +47,10 @@ public class ProductRepository(AppDbContext context)
         return await context.SaveChangesAsync() > 0;
     }
 
-    public async Task<bool> UpdateProductAsync(Product product)
+    public async Task UpdateProductAsync(Product product)
     {
         context.Products.Update(product);
-        return await context.SaveChangesAsync() > 0;
+        await context.SaveChangesAsync();
     }
 
     public async Task<List<Product>> GetAllProductsAsync()

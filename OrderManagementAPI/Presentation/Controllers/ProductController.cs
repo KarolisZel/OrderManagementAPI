@@ -36,7 +36,7 @@ public class ProductController(ProductService productService) : ControllerBase
         );
     }
 
-    [HttpPost("Create")]
+    [HttpPost("create")]
     public async Task<ActionResult<ProductDto>> CreateProduct(CreateProductDto dto)
     {
         var entity = await productService.CreateProductAsync(dto.DisplayName, dto.Price);
@@ -60,7 +60,7 @@ public class ProductController(ProductService productService) : ControllerBase
         return Ok(result);
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:guid}")]
     public async Task<ActionResult<bool>> DeleteProduct(Guid id)
     {
         return await productService.DeleteProductAsync(id);

@@ -15,10 +15,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b0a83cff-ff43-4c50-9e7f-eae9190232b9" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/OrderService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/OrderRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetOrderDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/ProductService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/ProductService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/StartupExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/StartupExtensions.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,18 +49,24 @@
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Models/OrderModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Models/ProductModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Services/DiscountService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Services/OrderService.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Services/ProductService.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/AppDbContext.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Entities/DiscountReport.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/DiscountRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/OrderRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Data/Repositories/ProductRepository.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/DiscountController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/Controllers/ProductController.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateDiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/DiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetDiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetOrderDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/OrderDto.cs" root0="FORCE_HIGHLIGHTING" />
@@ -237,7 +248,7 @@
       <updated>1759161848700</updated>
       <workItem from="1759161849931" duration="4200000" />
       <workItem from="1759248631566" duration="8398000" />
-      <workItem from="1759329609753" duration="9929000" />
+      <workItem from="1759329609753" duration="16890000" />
     </task>
     <task id="LOCAL-00001" summary="Added Entities, Models and Dtos">
       <option name="closed" value="true" />
@@ -263,7 +274,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759335670485</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Added ability to add Discount to Product, get all Products, get products by name">
+      <option name="closed" value="true" />
+      <created>1759339613059</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1759339613059</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -287,7 +306,8 @@
     <MESSAGE value="Added Entities, Models and Dtos" />
     <MESSAGE value="Added extra DTOs, Product controller, service, repository" />
     <MESSAGE value="Added Discount controller, service, repository" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Discount controller, service, repository" />
+    <MESSAGE value="Added ability to add Discount to Product, get all Products, get products by name" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added ability to add Discount to Product, get all Products, get products by name" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

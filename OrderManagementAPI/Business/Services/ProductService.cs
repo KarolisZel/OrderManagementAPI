@@ -54,7 +54,7 @@ public class ProductService(
 
     public async Task<bool> DeleteProductAsync(Guid id)
     {
-        return await productRepository.DeleteProductAsync(id);
+        return await productRepository.DeleteProductByIdAsync(id);
     }
 
     public async Task<bool> AssignDiscountAsync(Guid productId, Guid discountId)

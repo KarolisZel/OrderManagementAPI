@@ -14,5 +14,9 @@ public static class StartupExtensions
         // Instantiate discount
         builder.Services.AddScoped<DiscountRepository>();
         builder.Services.AddScoped<DiscountService>();
+
+        // Instantiate order
+        builder.Services.AddScoped<OrderRepository>();
+        builder.Services.AddScoped<OrderService>();
     }
 }
