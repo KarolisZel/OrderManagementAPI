@@ -4,7 +4,10 @@ using OrderManagementAPI.Data.Repositories;
 
 namespace OrderManagementAPI.Business.Services;
 
-public class ProductService(ProductRepository productRepository)
+public class ProductService(
+    ProductRepository productRepository,
+    DiscountRepository discountRepository
+)
 {
     public async Task<ProductModel> CreateProductAsync(string name, decimal price)
     {
@@ -52,5 +55,71 @@ public class ProductService(ProductRepository productRepository)
     public async Task<bool> DeleteProductAsync(Guid id)
     {
         return await productRepository.DeleteProductAsync(id);
+    }
+
+    public async Task<bool> AssignDiscountAsync(Guid productId, Guid discountId)
+    {
+        var product = await productRepository.GetProductByIdAsync(productId);
+
+        if (product is null)
+            return false;
+
+        var discount = await discountRepository.GetDiscountByIdAsync(discountId);
+
+        if (discount is null)
+            return false;
+
+        product.Discount = discount;
+        product.IsDiscounted = true;
+
+        await productRepository.UpdateProductAsync(product);
+
+        return true;
+    }
+
+    public async Task<List<ProductModel>> GetAllProductsAsync()
+    {
+        var entities = await productRepository.GetAllProductsAsync();
+
+        return entities
+            .Select(e => new ProductModel
+            {
+                Id = e.Id,
+                DisplayName = e.Name,
+                Price = e.Price,
+                Discount =
+                    e.Discount == null
+                        ? null
+                        : new DiscountModel
+                        {
+                            Id = e.Discount.Id,
+                            Percent = e.Discount.Percent,
+                            MinimumQuantity = e.Discount.MinimumQuantity,
+                        }
+            })
+            .ToList();
+    }
+
+    public async Task<List<ProductModel>> GetProductsByNameAsync(string name)
+    {
+        var entities = await productRepository.GetProductsByNameAsync(name);
+
+        return entities
+            .Select(e => new ProductModel
+            {
+                Id = e.Id,
+                DisplayName = e.Name,
+                Price = e.Price,
+                Discount =
+                    e.Discount == null
+                        ? null
+                        : new DiscountModel
+                        {
+                            Id = e.Discount.Id,
+                            Percent = e.Discount.Percent,
+                            MinimumQuantity = e.Discount.MinimumQuantity,
+                        }
+            })
+            .ToList();
     }
 }

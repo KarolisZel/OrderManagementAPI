@@ -46,4 +46,37 @@ public class ProductRepository(AppDbContext context)
         context.Products.Remove(entity);
         return await context.SaveChangesAsync() > 0;
     }
+
+    public async Task<bool> UpdateProductAsync(Product product)
+    {
+        context.Products.Update(product);
+        return await context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<List<Product>> GetAllProductsAsync()
+    {
+        var query = context.Products.AsNoTracking();
+
+        var result = await query.Include(p => p.Discount).ToListAsync();
+
+        if (result.Count < 1)
+            throw new KeyNotFoundException("No products found");
+
+        return result;
+    }
+
+    public async Task<List<Product>> GetProductsByNameAsync(string name)
+    {
+        var query = context.Products.AsNoTracking();
+
+        var result = await query
+            .Include(p => p.Discount)
+            .Where(p => p.Name.Contains(name))
+            .ToListAsync();
+
+        if (result.Count < 1)
+            throw new KeyNotFoundException("No products found");
+
+        return result;
+    }
 }

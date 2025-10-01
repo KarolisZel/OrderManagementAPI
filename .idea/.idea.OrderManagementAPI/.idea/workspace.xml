@@ -15,47 +15,56 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b0a83cff-ff43-4c50-9e7f-eae9190232b9" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Models/DiscountModel.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Models/OrderInvoiceModel.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Models/OrderModel.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Models/ProductModel.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Discount.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/DiscountReport.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Order.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/OrderInvoice.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Product.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/OrderManagementAPI.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/OrderManagementAPI.http" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/DiscountDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/OrderDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/OrderInvoiceDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/ProductDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/appsettings.Development.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OrderManagementAPI/appsettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/ProductService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/ProductService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitRewordedCommitMessages">
+    <option name="onto" value="57519d8ca9ff390f80382299ee5e4c57d67268ae" />
+  </component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="7c68da3e-ac8d-4d97-9a4d-a744cc2606e0" />
+  </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7b710f6a0201548f1aee385dbfe20b7cdd629fb378894c7978f7ca5936a28/ConfigurationExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Models/DiscountModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Models/OrderInvoiceModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Models/OrderModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Models/ProductModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Services/DiscountService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Business/Services/ProductService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/AppDbContext.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Entities/DiscountReport.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/DiscountRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/DiscountController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateDiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/DiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetDiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/DTOs/GetProductDto.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/OrderDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/OrderInvoiceDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/ProductDto.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Program.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Properties/launchSettings.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/OrderManagementAPI/StartupExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/appsettings.json" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -72,23 +81,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.stylelint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.csharpier.CSharpierSettingsComponent&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.OrderManagementAPI: https.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.stylelint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.intellij.csharpier.CSharpierSettingsComponent",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.OrderManagementAPI: http">
+}]]></component>
+  <component name="RunManager" selected=".NET Launch Settings Profile.OrderManagementAPI: https">
     <configuration name="OrderManagementAPI: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/OrderManagementAPI/OrderManagementAPI.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net9.0" />
@@ -226,8 +236,34 @@
       <option name="presentableId" value="Default" />
       <updated>1759161848700</updated>
       <workItem from="1759161849931" duration="4200000" />
-      <workItem from="1759248631566" duration="3864000" />
+      <workItem from="1759248631566" duration="8398000" />
+      <workItem from="1759329609753" duration="9929000" />
     </task>
+    <task id="LOCAL-00001" summary="Added Entities, Models and Dtos">
+      <option name="closed" value="true" />
+      <created>1759253462325</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1759253462325</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added extra DTOs, Product controller, service, repository">
+      <option name="closed" value="true" />
+      <created>1759335577425</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1759335577425</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added Discount controller, service, repository">
+      <option name="closed" value="true" />
+      <created>1759335670485</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1759335670485</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -235,8 +271,23 @@
   </component>
   <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Added Entities, Models and Dtos" />
+    <MESSAGE value="Added extra DTOs, Product controller, service, repository" />
+    <MESSAGE value="Added Discount controller, service, repository" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Discount controller, service, repository" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

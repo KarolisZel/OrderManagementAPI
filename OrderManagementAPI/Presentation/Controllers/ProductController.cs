@@ -65,4 +65,70 @@ public class ProductController(ProductService productService) : ControllerBase
     {
         return await productService.DeleteProductAsync(id);
     }
+
+    [HttpPut("{productId:guid}/assign-discount/{discountId:guid}")]
+    public async Task<IActionResult> AssignDiscount(Guid productId, Guid discountId)
+    {
+        var success = await productService.AssignDiscountAsync(productId, discountId);
+
+        return success ? NoContent() : NotFound(new { message = "Product or Discount not found" });
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<List<GetProductDto>>> GetAllProducts()
+    {
+        var entities = await productService.GetAllProductsAsync();
+
+        if (entities.Count < 1)
+            return NotFound();
+
+        var result = entities
+            .Select(p => new GetProductDto
+            {
+                Id = p.Id,
+                Name = p.DisplayName,
+                Price = p.Price,
+                Discount =
+                    p.Discount == null
+                        ? null
+                        : new GetDiscountDto
+                        {
+                            Id = p.Discount.Id,
+                            Percent = p.Discount.Percent,
+                            MinimumQuantity = p.Discount.MinimumQuantity,
+                        }
+            })
+            .ToList();
+
+        return Ok(result);
+    }
+
+    [HttpGet("{name:required}")]
+    public async Task<ActionResult<List<GetProductDto>>> GetAllProductsByName(string name)
+    {
+        var entities = await productService.GetProductsByNameAsync(name);
+
+        if (entities.Count < 1)
+            return NotFound();
+
+        var result = entities
+            .Select(p => new GetProductDto
+            {
+                Id = p.Id,
+                Name = p.DisplayName,
+                Price = p.Price,
+                Discount =
+                    p.Discount == null
+                        ? null
+                        : new GetDiscountDto
+                        {
+                            Id = p.Discount.Id,
+                            Percent = p.Discount.Percent,
+                            MinimumQuantity = p.Discount.MinimumQuantity,
+                        }
+            })
+            .ToList();
+
+        return Ok(result);
+    }
 }
