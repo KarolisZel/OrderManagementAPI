@@ -7,7 +7,7 @@ public class OrderRepository(AppDbContext context)
 {
     public async Task<Order?> GetOrderById(Guid id)
     {
-        var query = context.Orders.AsNoTracking();
+        var query = context.Orders;
 
         var entity = await query
             .Include(o => o.Products)
@@ -53,7 +53,7 @@ public class OrderRepository(AppDbContext context)
 
     public async Task<Order> CreateOrderAsync(Order order)
     {
-        context.Orders.Add(order);
+        context.Orders.Attach(order);
         await context.SaveChangesAsync();
 
         return order;
@@ -61,7 +61,7 @@ public class OrderRepository(AppDbContext context)
 
     public async Task UpdateOrderAsync(Order order)
     {
-        context.Orders.Update(order);
+        context.Orders.Attach(order);
         await context.SaveChangesAsync();
     }
 

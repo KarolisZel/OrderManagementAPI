@@ -100,28 +100,11 @@ public class OrderService(OrderRepository orderRepository, ProductRepository pro
             .ToList();
     }
 
-    public async Task<OrderModel> CreateOrderAsync(ProductModel productModel)
+    public async Task<OrderModel> CreateOrderAsync(Guid productId)
     {
         var newOrder = new Order { Products = [], CreatedAt = DateTime.Now, };
 
-        var product = new Product
-        {
-            Id = productModel.Id,
-            Name = productModel.DisplayName,
-            Price = productModel.Price,
-            Quantity = productModel.Quantity,
-            Discount =
-                productModel.Discount == null
-                    ? null
-                    : new Discount
-                    {
-                        Id = productModel.Discount.Id,
-                        Percent = productModel.Discount.Percent,
-                        MinimumQuantity = productModel.Discount.MinimumQuantity,
-                    },
-            IsDiscounted = productModel.Discount != null,
-            TotalPrice = productModel.TotalPrice,
-        };
+        var product = await productRepository.GetProductByIdAsync(productId);
 
         newOrder.Products.Add(product);
 
@@ -152,7 +135,7 @@ public class OrderService(OrderRepository orderRepository, ProductRepository pro
         };
     }
 
-    public async Task<OrderModel?> AddToOrderAsync(Guid orderId, Guid productId)
+    public async Task<OrderModel?> AddProductToOrderAsync(Guid orderId, Guid productId)
     {
         var entity = await orderRepository.GetOrderById(orderId);
 
@@ -164,22 +147,28 @@ public class OrderService(OrderRepository orderRepository, ProductRepository pro
         if (product is null)
             return null;
 
-        if (entity.Products.Contains(product))
+        var orderProduct = entity.Products.FirstOrDefault(p => p.Id == productId);
+
+        if (orderProduct is not null)
         {
-            var prod = entity.Products.FirstOrDefault(p => p.Id == productId);
+            orderProduct.Quantity++;
 
-            if (prod is null)
-                return null;
-
-            if (prod.Quantity is null)
-                prod.Quantity = 1;
+            if (
+                orderProduct.Discount != null
+                && orderProduct.Quantity >= orderProduct.Discount.MinimumQuantity
+            )
+            {
+                var discountMultiplier = 1 - (orderProduct.Discount.Percent / 100m);
+                orderProduct.TotalPrice =
+                    orderProduct.Price * orderProduct.Quantity * discountMultiplier;
+            }
             else
-                prod.Quantity++;
-
-            await productRepository.UpdateProductAsync(prod);
+            {
+                orderProduct.TotalPrice = orderProduct.Price * orderProduct.Quantity;
+            }
         }
-
-        entity.Products.Add(product);
+        else
+            entity.Products.Add(product);
 
         await orderRepository.UpdateOrderAsync(entity);
 
@@ -208,31 +197,37 @@ public class OrderService(OrderRepository orderRepository, ProductRepository pro
         };
     }
 
-    public async Task<OrderModel> RemoveFromOrderAsync(Guid orderId, Guid productId)
+    public async Task<OrderModel?> RemoveProductFromOrderAsync(Guid orderId, Guid productId)
     {
         var entity = await orderRepository.GetOrderById(orderId);
 
         if (entity is null)
             return null;
 
-        var product = await productRepository.GetProductByIdAsync(productId);
+        var orderProduct = entity.Products.FirstOrDefault(p => p.Id == productId);
 
-        if (product is null)
-            return null;
-
-        if (entity.Products.Contains(product))
+        if (orderProduct is not null)
         {
-            var prod = entity.Products.FirstOrDefault(p => p.Id == productId);
+            if (orderProduct.Quantity > 1)
+            {
+                orderProduct.Quantity--;
 
-            if (prod is null)
-                return null;
-
-            if (prod.Quantity is null || prod.Quantity <= 1)
-                entity.Products.Remove(prod);
-
-            prod.Quantity--;
-
-            await productRepository.UpdateProductAsync(prod);
+                if (
+                    orderProduct.Discount != null
+                    && orderProduct.Quantity >= orderProduct.Discount.MinimumQuantity
+                )
+                {
+                    var discountMultiplier = 1 - (orderProduct.Discount.Percent / 100m);
+                    orderProduct.TotalPrice =
+                        orderProduct.Price * orderProduct.Quantity * discountMultiplier;
+                }
+                else
+                {
+                    orderProduct.TotalPrice = orderProduct.Price * orderProduct.Quantity;
+                }
+            }
+            else
+                entity.Products.Remove(orderProduct);
         }
 
         await orderRepository.UpdateOrderAsync(entity);

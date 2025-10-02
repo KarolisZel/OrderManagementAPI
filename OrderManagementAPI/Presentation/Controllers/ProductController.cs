@@ -103,7 +103,7 @@ public class ProductController(ProductService productService) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("{name:required}")]
+    [HttpGet("{name}")]
     public async Task<ActionResult<List<GetProductDto>>> GetAllProductsByName(string name)
     {
         var entities = await productService.GetProductsByNameAsync(name);

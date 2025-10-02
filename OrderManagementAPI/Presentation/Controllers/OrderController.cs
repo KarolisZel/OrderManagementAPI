@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using OrderManagementAPI.Business.Models;
 using OrderManagementAPI.Business.Services;
 using OrderManagementAPI.Presentation.DTOs;
 
@@ -6,7 +7,8 @@ namespace OrderManagementAPI.Presentation.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class OrderController(OrderService orderService) : ControllerBase
+public class OrderController(OrderService orderService, ProductService productService)
+    : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<List<GetOrderDto>>> GetOrders()
@@ -110,6 +112,102 @@ public class OrderController(OrderService orderService) : ControllerBase
             .ToList();
 
         return Ok(result);
+    }
+
+    [HttpPost("create/{productId:guid}")]
+    public async Task<ActionResult<OrderDto>> CreateOrder(Guid productId)
+    {
+        var entity = await orderService.CreateOrderAsync(productId);
+
+        return new OrderDto
+        {
+            Id = entity.Id,
+            Products = entity
+                .Products.Select(p => new ProductDto
+                {
+                    Id = p.Id,
+                    Name = p.DisplayName,
+                    Price = p.Price,
+                    Quantity = p.Quantity,
+                    Discount =
+                        p.Discount == null
+                            ? null
+                            : new DiscountDto
+                            {
+                                Id = p.Discount.Id,
+                                Percent = p.Discount.Percent,
+                                MinimumQuantity = p.Discount.MinimumQuantity,
+                            },
+                    TotalPrice = p.TotalPrice,
+                })
+                .ToList(),
+        };
+    }
+
+    [HttpPut("{orderId:guid}/add/{productId:guid}")]
+    public async Task<ActionResult<OrderDto>> AddProductToOrder(Guid orderId, Guid productId)
+    {
+        var entity = await orderService.AddProductToOrderAsync(orderId, productId);
+
+        if (entity == null)
+            return NotFound();
+
+        return new OrderDto
+        {
+            Id = entity.Id,
+            Products = entity
+                .Products.Select(p => new ProductDto
+                {
+                    Id = p.Id,
+                    Name = p.DisplayName,
+                    Price = p.Price,
+                    Quantity = p.Quantity,
+                    Discount =
+                        p.Discount == null
+                            ? null
+                            : new DiscountDto
+                            {
+                                Id = p.Discount.Id,
+                                Percent = p.Discount.Percent,
+                                MinimumQuantity = p.Discount.MinimumQuantity,
+                            },
+                    TotalPrice = p.TotalPrice,
+                })
+                .ToList(),
+        };
+    }
+
+    [HttpPut("{orderId:guid}/remove/{productId:guid}")]
+    public async Task<ActionResult<OrderDto>> RemoveProductFromOrder(Guid orderId, Guid productId)
+    {
+        var entity = await orderService.RemoveProductFromOrderAsync(orderId, productId);
+
+        if (entity == null)
+            return NotFound();
+
+        return new OrderDto
+        {
+            Id = entity.Id,
+            Products = entity
+                .Products.Select(p => new ProductDto
+                {
+                    Id = p.Id,
+                    Name = p.DisplayName,
+                    Price = p.Price,
+                    Quantity = p.Quantity,
+                    Discount =
+                        p.Discount == null
+                            ? null
+                            : new DiscountDto
+                            {
+                                Id = p.Discount.Id,
+                                Percent = p.Discount.Percent,
+                                MinimumQuantity = p.Discount.MinimumQuantity,
+                            },
+                    TotalPrice = p.TotalPrice,
+                })
+                .ToList(),
+        };
     }
 
     [HttpDelete("{id:guid}")]
