@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using OrderManagementAPI.Business.Models;
 using OrderManagementAPI.Business.Services;
 using OrderManagementAPI.Presentation.DTOs;
 
@@ -214,5 +213,43 @@ public class OrderController(OrderService orderService, ProductService productSe
     public async Task<ActionResult<bool>> DeleteOrder(Guid id)
     {
         return await orderService.DeleteOrderAsync(id);
+    }
+
+    [HttpGet("invoice/{orderId:guid}")]
+    public async Task<ActionResult<OrderInvoiceDto>> GetOrderInvoice(Guid orderId)
+    {
+        var entity = await orderService.GenerateOrderInvoiceAsync(orderId);
+
+        if (entity is null)
+            return NotFound();
+
+        return new OrderInvoiceDto
+        {
+            Id = entity.Id,
+            Order = new OrderDto
+            {
+                Id = entity.Order.Id,
+                Products = entity
+                    .Order.Products.Select(p => new ProductDto
+                    {
+                        Id = p.Id,
+                        Name = p.DisplayName,
+                        Price = p.Price,
+                        Quantity = p.Quantity,
+                        Discount =
+                            p.Discount == null
+                                ? null
+                                : new DiscountDto
+                                {
+                                    Id = p.Discount.Id,
+                                    Percent = p.Discount.Percent,
+                                    MinimumQuantity = p.Discount.MinimumQuantity,
+                                },
+                        TotalPrice = p.TotalPrice,
+                    })
+                    .ToList(),
+            },
+            OrderPrice = entity.OrderPrice,
+        };
     }
 }

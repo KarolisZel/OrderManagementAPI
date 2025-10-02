@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using OrderManagementAPI.Business.Models;
 using OrderManagementAPI.Business.Services;
 using OrderManagementAPI.Presentation.DTOs;
 

@@ -15,11 +15,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b0a83cff-ff43-4c50-9e7f-eae9190232b9" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/OrderService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/OrderService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Discount.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Discount.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Product.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/Product.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/OrderRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/OrderRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" afterDir="false" />
     </list>
@@ -58,6 +54,7 @@
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/DiscountController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/Controllers/OrderController.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateDiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" root0="FORCE_HIGHLIGHTING" />
@@ -242,7 +239,7 @@
       <workItem from="1759161849931" duration="4200000" />
       <workItem from="1759248631566" duration="8398000" />
       <workItem from="1759329609753" duration="16944000" />
-      <workItem from="1759419036480" duration="9619000" />
+      <workItem from="1759419036480" duration="10588000" />
     </task>
     <task id="LOCAL-00001" summary="Added Entities, Models and Dtos">
       <option name="closed" value="true" />
@@ -284,7 +281,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759346554251</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Added Create order, Add and Remove product from Order Endpints. Updated some Product and Discount properties">
+      <option name="closed" value="true" />
+      <created>1759428784572</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1759428784572</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -310,7 +315,8 @@
     <MESSAGE value="Added Discount controller, service, repository" />
     <MESSAGE value="Added ability to add Discount to Product, get all Products, get products by name" />
     <MESSAGE value="Added Order Controller, Service, Repository" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Order Controller, Service, Repository" />
+    <MESSAGE value="Added Create order, Add and Remove product from Order Endpints. Updated some Product and Discount properties" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Create order, Add and Remove product from Order Endpints. Updated some Product and Discount properties" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

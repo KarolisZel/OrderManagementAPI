@@ -261,4 +261,41 @@ public class OrderService(OrderRepository orderRepository, ProductRepository pro
     {
         return await orderRepository.DeleteOrderByIdAsync(id);
     }
+
+    public async Task<OrderInvoiceModel?> GenerateOrderInvoiceAsync(Guid orderId)
+    {
+        var order = await orderRepository.GetOrderById(orderId);
+        if (order is null)
+            return null;
+
+        var orderTotalPrice = order.Products.Select(p => p.TotalPrice).Sum();
+
+        return new OrderInvoiceModel
+        {
+            Order = new OrderModel
+            {
+                Id = order.Id,
+                Products = order
+                    .Products.Select(p => new ProductModel
+                    {
+                        Id = p.Id,
+                        DisplayName = p.Name,
+                        Price = p.Price,
+                        Quantity = p.Quantity,
+                        Discount =
+                            p.Discount == null
+                                ? null
+                                : new DiscountModel
+                                {
+                                    Id = p.Discount.Id,
+                                    Percent = p.Discount.Percent,
+                                    MinimumQuantity = p.Discount.MinimumQuantity,
+                                },
+                        TotalPrice = p.TotalPrice,
+                    })
+                    .ToList(),
+            },
+            OrderPrice = orderTotalPrice,
+        };
+    }
 }
