@@ -17,17 +17,6 @@ public class ProductRepository(AppDbContext context)
         return entity;
     }
 
-    // public async Task<Product?> GetProductByNameAsync(string name)
-    // {
-    //     var query = context.Products.AsNoTracking();
-    //     var entity = await query.Include(p => p.Discount).FirstOrDefaultAsync(p => p.Name == name);
-    //
-    //     if (entity is null)
-    //         throw new KeyNotFoundException("No product found with name");
-    //
-    //     return entity;
-    // }
-
     public async Task<Product> CreateProductAsync(Product product)
     {
         context.Products.Add(product);

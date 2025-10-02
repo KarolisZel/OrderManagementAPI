@@ -15,9 +15,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b0a83cff-ff43-4c50-9e7f-eae9190232b9" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/OrderService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Business/Services/OrderService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.OrderManagementAPI/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Entities/DiscountReport.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Data/Repositories/ProductRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OrderManagementAPI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/OrderManagementAPI/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +57,7 @@
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/OrderController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/Controllers/OrderController.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/Controllers/ProductController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koral/RiderProjects/OrderManagementAPI/OrderManagementAPI/Presentation/Controllers/ProductController.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateDiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/CreateProductDto.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/OrderManagementAPI/Presentation/DTOs/DiscountDto.cs" root0="FORCE_HIGHLIGHTING" />
@@ -82,23 +84,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Launch Settings Profile.OrderManagementAPI: https.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.stylelint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "com.intellij.csharpier.CSharpierSettingsComponent",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.OrderManagementAPI: https.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.stylelint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.csharpier.CSharpierSettingsComponent&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Launch Settings Profile.OrderManagementAPI: https">
     <configuration name="OrderManagementAPI: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/OrderManagementAPI/OrderManagementAPI.csproj" />
@@ -239,7 +241,8 @@
       <workItem from="1759161849931" duration="4200000" />
       <workItem from="1759248631566" duration="8398000" />
       <workItem from="1759329609753" duration="16944000" />
-      <workItem from="1759419036480" duration="10588000" />
+      <workItem from="1759419036480" duration="10946000" />
+      <workItem from="1759431590598" duration="570000" />
     </task>
     <task id="LOCAL-00001" summary="Added Entities, Models and Dtos">
       <option name="closed" value="true" />
@@ -289,7 +292,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759428784572</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Added GenerateOrderInvoice method">
+      <option name="closed" value="true" />
+      <created>1759429805701</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1759429805701</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -316,7 +327,8 @@
     <MESSAGE value="Added ability to add Discount to Product, get all Products, get products by name" />
     <MESSAGE value="Added Order Controller, Service, Repository" />
     <MESSAGE value="Added Create order, Add and Remove product from Order Endpints. Updated some Product and Discount properties" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Create order, Add and Remove product from Order Endpints. Updated some Product and Discount properties" />
+    <MESSAGE value="Added GenerateOrderInvoice method" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added GenerateOrderInvoice method" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
